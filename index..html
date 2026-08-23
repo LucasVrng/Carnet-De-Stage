@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucas — Carnet de stage · Libtia / Steen-art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1c1b19;
+    --bg-raised: #242220;
+    --bg-card: #2a2723;
+    --line: #3c382f;
+    --amber: #e8a33d;
+    --amber-dim: #c98a2c;
+    --slate: #6f93a1;
+    --text: #f2ede4;
+    --text-dim: #a89c8a;
+    --text-faint: #766c5e;
+    --radius: 2px;
+    --wrap: 1200px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Public Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Bebas Neue', sans-serif;
+    font-weight:400;
+    letter-spacing:0.02em;
+    line-height:1.05;
+    color:var(--text);
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+  }
+  a{color:var(--amber); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+  }
+  img{max-width:100%; display:block;}
+
+  .wrap{
+    max-width:var(--wrap);
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* film sprocket divider */
+  .sprocket{
+    height:14px;
+    background-image: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 22px);
+    background-position:center;
+    opacity:0.55;
+    margin: 0;
+  }
+
+  /* NAV */
+  header.topnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(28,27,25,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+.topnav-inner{
+    max-width:1200px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    flex-wrap:nowrap;
+  }
+  .brand{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:22px; letter-spacing:0.06em;
+    color:var(--text);
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .dot{width:8px; height:8px; border-radius:50%; background:var(--amber); display:inline-block;}
+  nav.links{
+      display:flex; gap:22px;
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      scrollbar-width:none;
+    }
+  nav.links a{
+    color:var(--text-dim); font-size:13px; font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.03em; text-transform:uppercase;
+  }
+  nav.links a:hover{color:var(--amber); text-decoration:none;}
+
+  /* HERO */
+  .hero{
+    padding:90px 0 70px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 600px 300px at 80% 0%, rgba(232,163,61,0.12), transparent 70%);
+    pointer-events:none;
+  }
+  .slate{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--amber);
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--amber-dim);
+    padding:5px 12px;
+    border-radius:var(--radius);
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(46px, 8vw, 88px);
+    max-width:11ch;
+  }
+  .hero h1 span{color:var(--amber);}
+  .hero-sub{
+    margin-top:20px;
+    font-size:19px;
+    color:var(--text-dim);
+    max-width:56ch;
+  }
+  .hero-actions{
+    margin-top:36px;
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.03em; text-transform:uppercase;
+    padding:12px 20px;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    color:var(--text);
+    transition:border-color .15s ease, color .15s ease, background .15s ease;
+    display:inline-block;
+  }
+  .btn:hover{border-color:var(--amber); color:var(--amber); text-decoration:none;}
+  .btn.primary{
+    background:var(--amber); color:#1c1b19; border-color:var(--amber); font-weight:600;
+  }
+  .btn.primary:hover{background:var(--amber-dim); color:#1c1b19;}
+
+  .context-callout{
+    margin-top:32px;
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--slate);
+    border-radius:var(--radius);
+    padding:20px 24px;
+    max-width:64ch;
+  }
+  .context-badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--slate);
+    margin-bottom:10px;
+  }
+  .context-callout p{
+    font-size:15px;
+    color:var(--text-dim);
+    line-height:1.65;
+  }
+
+  /* SECTION SHELL */
+  section{
+    padding:80px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--slate);
+    margin-bottom:14px;
+  }
+  .section-title{
+    font-size:clamp(32px, 5vw, 46px);
+    margin-bottom:10px;
+  }
+  .section-lead{
+    color:var(--text-dim);
+    max-width:64ch;
+    font-size:17px;
+    margin-bottom:44px;
+  }
+
+  /* ABOUT / CV */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:48px;
+  }
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{margin-bottom:16px; color:var(--text-dim);}
+  .about-grid strong{color:var(--text);}
+  .card h3{font-size:22px; margin-bottom:14px; color:var(--amber);}
+  .cv-row{
+    display:flex; justify-content:space-between; gap:10px;
+    padding:10px 0; border-bottom:1px dashed var(--line);
+    font-size:14px;
+  }
+  .cv-row:last-child{border-bottom:none;}
+  .cv-row .label{color:var(--text-faint); font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase;}
+
+  /* STATS */
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin:40px 0 0;
+  }
+  @media (max-width:700px){ .stats-grid{grid-template-columns:repeat(2,1fr);} }
+  .stat{
+    background:var(--bg);
+    padding:26px 20px;
+  }
+  .stat .num{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:40px;
+    color:var(--amber);
+    line-height:1;
+  }
+  .stat .lbl{
+    margin-top:8px;
+    font-size:13px;
+    color:var(--text-dim);
+  }
+
+  .two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-top:20px;
+  }
+  @media (max-width:760px){ .two-col{grid-template-columns:1fr;} }
+
+  .tag-list{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--slate);
+    border:1px solid var(--line);
+    padding:5px 10px;
+    border-radius:var(--radius);
+  }
+
+  /* ROLE / MISSION */
+  .role-list{list-style:none; margin-top:10px;}
+  .role-list li{
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:18px;
+  }
+  .role-list li:first-child{border-top:1px solid var(--line);}
+  @media (max-width:600px){ .role-list li{grid-template-columns:1fr;} }
+  .role-list .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; text-transform:uppercase; letter-spacing:0.05em;
+    color:var(--amber);
+  }
+  .role-list .v{color:var(--text-dim);}
+  .role-list .v strong{color:var(--text); font-weight:600;}
+
+  /* TIMELINE / JOURNAL */
+  .timeline{
+    position:relative;
+    margin-top:20px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:64px;
+    top:0; bottom:0;
+    width:1px;
+    background:var(--line);
+  }
+  @media (max-width:600px){ .timeline::before{left:26px;} }
+  .entry{
+    position:relative;
+    display:grid;
+    grid-template-columns:130px 1fr;
+    gap:24px;
+    padding:26px 0;
+  }
+  @media (max-width:600px){ .entry{grid-template-columns:52px 1fr; gap:14px;} }
+  .entry .scene{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--text-faint);
+    padding-top:4px;
+    text-align:right;
+  }
+  @media (max-width:600px){ .entry .scene{text-align:left; font-size:10px;} }
+  .entry .scene .n{
+    display:block;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:26px;
+    color:var(--amber);
+    line-height:1;
+  }
+  .entry .node{
+    position:absolute;
+    left:60px; top:32px;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 0 4px var(--bg);
+  }
+  @media (max-width:600px){ .entry .node{left:22px;} }
+  .entry .content h3{font-size:20px; margin-bottom:8px; color:var(--text);}
+  .entry .content p{color:var(--text-dim); font-size:15px;}
+  .entry .content .meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--slate); text-transform:uppercase;
+    margin-bottom:6px; letter-spacing:0.04em;
+  }
+
+  /* DIFFICULTIES */
+  .issue-card{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--amber);
+    padding:24px 26px;
+    border-radius:var(--radius);
+    margin-bottom:18px;
+  }
+  .issue-card .row{
+    display:flex; gap:10px; align-items:baseline; flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .issue-card .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em;
+    padding:3px 8px; border-radius:var(--radius);
+  }
+  .badge.problem{background:rgba(232,163,61,0.14); color:var(--amber);}
+  .badge.solution{background:rgba(111,147,161,0.16); color:var(--slate);}
+  .issue-card h3{font-size:19px; margin-bottom:4px;}
+  .issue-card p{color:var(--text-dim); font-size:14.5px; margin-bottom:8px;}
+  .issue-card code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    background:rgba(0,0,0,0.3);
+    padding:2px 6px;
+    border-radius:2px;
+    color:var(--text-dim);
+  }
+
+  /* BILAN */
+  .bilan-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:760px){ .bilan-grid{grid-template-columns:1fr;} }
+  .bilan-cell{
+    background:var(--bg);
+    padding:30px;
+  }
+  .bilan-cell h3{font-size:20px; margin-bottom:12px; color:var(--amber);}
+  .bilan-cell p{color:var(--text-dim); font-size:15px; margin-bottom:10px;}
+  .forces-faiblesses{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:8px;}
+  @media (max-width:500px){ .forces-faiblesses{grid-template-columns:1fr;} }
+  .ff-col h4{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.05em; margin-bottom:10px;
+  }
+  .ff-col.force h4{color:#8fb99a;}
+  .ff-col.faiblesse h4{color:#c98a8a;}
+  .ff-col ul{list-style:none;}
+  .ff-col li{
+    font-size:13.5px; color:var(--text-dim);
+    padding:6px 0 6px 16px;
+    position:relative;
+  }
+  .ff-col li::before{
+    content:"—"; position:absolute; left:0; color:var(--text-faint);
+  }
+
+  blockquote{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(24px,3.4vw,32px);
+    color:var(--text);
+    max-width:52ch;
+    line-height:1.3;
+    margin:26px 0;
+    padding-left:22px;
+    border-left:3px solid var(--amber);
+  }
+
+  /* CONTACT / FOOTER */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+  }
+  @media (max-width:760px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-list{list-style:none; margin-top:10px;}
+  .contact-list li{
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; gap:12px;
+    font-size:15px;
+  }
+  .contact-list .k{color:var(--text-faint); font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase;}
+
+  footer{
+    padding:36px 0;
+    text-align:center;
+  }
+  footer p{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--text-faint);
+  }
+
+  /* SOMMAIRE / TOC */
+  .toc{
+    margin-top:44px;
+    border:1px solid var(--line);
+    background:var(--bg-raised);
+    padding:22px 26px;
+    border-radius:var(--radius);
+  }
+  .toc .toc-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--slate); margin-bottom:14px;
+  }
+  .toc ol{
+    list-style:none;
+    columns:2;
+    column-gap:32px;
+  }
+  @media (max-width:600px){ .toc ol{columns:1;} }
+  .toc li{
+    break-inside:avoid;
+    padding:6px 0;
+    font-size:14px;
+    display:flex; gap:10px;
+  }
+  .toc li .idx{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--text-faint);
+    font-size:12px;
+    min-width:20px;
+  }
+  .toc li a{color:var(--text-dim);}
+  .toc li a:hover{color:var(--amber);}
+
+  /* SPEC / TECH DEEP-DIVE CARDS */
+  .spec-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 26px;
+    margin-bottom:16px;
+    background:var(--bg-card);
+  }
+  .spec-card .spec-head{
+    display:flex; align-items:baseline; gap:12px; margin-bottom:8px; flex-wrap:wrap;
+  }
+  .spec-card h3{font-size:19px; color:var(--text);}
+  .spec-card .spec-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em;
+    color:var(--amber); border:1px solid var(--amber-dim); padding:2px 8px; border-radius:var(--radius);
+  }
+  .spec-card p{color:var(--text-dim); font-size:14.5px; margin-bottom:8px;}
+  .spec-card p:last-child{margin-bottom:0;}
+
+  /* GLOSSARY */
+  .glossary dl{display:grid; grid-template-columns:1fr; gap:0;}
+  .glossary dt{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px; color:var(--amber);
+    margin-top:18px;
+  }
+  .glossary dd{
+    color:var(--text-dim); font-size:14.5px; margin-top:4px; max-width:70ch;
+  }
+
+  .kicker-list{list-style:none; margin-top:14px;}
+  .kicker-list li{
+    padding:10px 0 10px 20px;
+    position:relative;
+    color:var(--text-dim);
+    font-size:15px;
+    border-bottom:1px solid var(--line);
+  }
+  .kicker-list li:last-child{border-bottom:none;}
+  .kicker-list li::before{
+    content:"▸"; position:absolute; left:0; color:var(--amber);
+  }
+  .kicker-list strong{color:var(--text);}
+
+  .subhead{
+    font-size:24px; color:var(--text); margin:34px 0 12px;
+  }
+  .subhead:first-child{margin-top:0;}
+
+  /* CV IMAGE FRAME */
+  .cv-frame{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:
+      repeating-linear-gradient(45deg, #201e1b 0 10px, #262421 10px 20px);
+    min-height:360px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .cv-frame img{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="dot"></span>LUCAS Vernageau — CARNET DE STAGE</div>
+    <nav class="links">
+      <a href="#apropos">À propos</a>
+      <a href="#entreprise">Entreprise</a>
+      <a href="#projet">Le projet</a>
+      <a href="#mission">Mission</a>
+      <a href="#competences">Compétences</a>
+      <a href="#journal">Billets</a>
+      <a href="#difficultes">Difficultés</a>
+      <a href="#bilan">Bilan</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="sprocket"></div>
+
+<!-- ============ HERO / À PROPOS (page d'accueil) ============ -->
+<section class="hero" id="apropos">
+  <div class="wrap">
+    <div class="slate">STAGE — 5 SEMAINES — TÉLÉTRAVAIL</div>
+    <h1>Étudiant en développement,<br>plongé dans le monde <span>de l'audiovisuel.</span></h1>
+    <p class="hero-sub">
+      Je suis <strong style="color:var(--text)">Lucas Vernageau</strong>, étudiant en Bachelor 2 Informatique.
+      Ce carnet retrace mon stage chez <strong style="color:var(--text)">Libtia</strong>, où j'ai contribué
+      au développement de <strong style="color:var(--text)">Steen-art</strong>, une application mobile et web
+      qui met en relation les professionnels de l'audiovisuel. Vous y trouverez le contexte de la mission,
+      les compétences mobilisées, quelques billets sur ce que j'en retiens, et le bilan que j'en tire.
+    </p>
+
+    <div class="context-callout">
+      <div class="context-badge">À savoir avant de lire la suite</div>
+      <p>
+        Ce stage s'est déroulé <strong style="color:var(--text)">intégralement à distance</strong>, et mon
+        maître de stage <strong style="color:var(--text)">non-développeur</strong> n'a pas pu m'accompagner
+        techniquement, le développeur habituel de l'équipe n'étant pas disponible durant cette période. Je le
+        précise dès maintenant parce que ce point revient régulièrement dans ce carnet : il explique en grande
+        partie pourquoi l'<strong style="color:var(--text)">autonomie</strong> a été le fil rouge de ces cinq
+        semaines aussi bien dans mes apprentissages que dans mes difficultés.
+      </p>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn primary" href="#mission">Voir la mission</a>
+      <a class="btn" href="#profil">Voir mon CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/lucas-vernageau-699a6a356/" target="_blank" rel="noopener">Profil LinkedIn</a>
+    </div>
+
+    <div class="toc">
+      <div class="toc-title">Sommaire</div>
+      <ol>
+        <li><span class="idx">01</span><a href="#profil">Profil &amp; parcours</a></li>
+        <li><span class="idx">02</span><a href="#entreprise">Libtia &amp; le marché de l'audiovisuel</a></li>
+        <li><span class="idx">03</span><a href="#projet">Le projet Steen-art en détail</a></li>
+        <li><span class="idx">04</span><a href="#mission">Ma mission &amp; mes responsabilités</a></li>
+        <li><span class="idx">05</span><a href="#competences">Compétences techniques mobilisées</a></li>
+        <li><span class="idx">06</span><a href="#methodologie">Méthodologie &amp; conditions de travail</a></li>
+        <li><span class="idx">07</span><a href="#journal">Ce que ce stage m'a appris</a></li>
+        <li><span class="idx">08</span><a href="#difficultes">Difficultés &amp; solutions</a></li>
+        <li><span class="idx">09</span><a href="#veille">Veille &amp; actualité du secteur</a></li>
+        <li><span class="idx">10</span><a href="#transverses">Compétences transversales</a></li>
+        <li><span class="idx">11</span><a href="#bilan">Bilan personnel</a></li>
+        <li><span class="idx">12</span><a href="#impact">Impact sur mon projet professionnel</a></li>
+        <li><span class="idx">13</span><a href="#glossaire">Glossaire technique</a></li>
+        <li><span class="idx">14</span><a href="#contact">Contact</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="profil">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">Qui je suis</div>
+      <h2 class="section-title">Profil &amp; parcours</h2>
+      <p>
+        Actuellement en <strong>Bachelor 2 Informatique</strong>, je me forme au développement d'applications
+        avec un intérêt particulier pour le développement web et les interfaces qui doivent rester simples
+        d'usage malgré une logique métier complexe en arrière-plan. J'aime les projets où l'on voit vite le
+        résultat concret de ce qu'on code : un écran qui prend vie, une donnée qui se met à jour en temps réel,
+        une interaction qui devient naturelle pour l'utilisateur.
+      </p>
+      <p>
+        Ce stage chez Libtia a été ma première expérience de développement en conditions réelles sur un projet
+        déjà lancé : reprendre en main une base de code existante, comprendre les choix faits avant mon arrivée,
+        et livrer des fonctionnalités utilisables sans casser l'existant. C'est une compétence que je considère
+        aussi importante que d'écrire du code neuf, et qu'un cursus académique enseigne rarement aussi bien
+        qu'une mise en situation réelle.
+      </p>
+      <p>
+        Je suis quelqu'un qui préfère comprendre <em>pourquoi</em> une architecture est pensée d'une certaine
+        façon avant de la modifier, quitte à passer plus de temps en amont une approche qui s'est révélée
+        utile pendant ce stage, comme vous le verrez dans la partie « Ce que ce stage m'a appris ». J'ai aussi tendance à
+        documenter au fil de l'eau plutôt qu'à la fin, ce qui m'a évité de perdre le fil sur un projet que je
+        n'avais pas conçu moi-même.
+      </p>
+
+      <h3 class="subhead" style="font-size:20px;">Ce que je retiens de ma formation</h3>
+      <ul class="kicker-list">
+        <li><strong>Bases solides en programmation orientée objet</strong>, mobilisées ici pour structurer les
+        classes de données du profil, des projets et des liens.</li>
+        <li><strong>Notions de bases de données relationnelles et NoSQL</strong>, utiles pour comprendre
+        rapidement l'organisation en collections de Firestore malgré son fonctionnement différent du SQL vu
+        en cours.</li>
+        <li><strong>Travail en mode projet</strong> (cahiers des charges, jalons, livrables), qui m'a aidé à
+        structurer un stage court sans accompagnement technique continu.</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:16px;">
+      <h3 style="padding:0 10px;">Mon CV</h3>
+      <div class="cv-frame">
+        <img src="cv-lucas.jpg" alt="CV de Lucas — Bachelor 2 Informatique" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ ENTREPRISE & MARCHÉ ============ -->
+<section id="entreprise">
+  <div class="wrap">
+    <div class="eyebrow">Cadre général de la mission</div>
+    <h2 class="section-title">Libtia &amp; le projet Steen-art</h2>
+    <p class="section-lead">
+      Avant de détailler mon rôle, voici le contexte dans lequel s'est déroulée la mission : l'entreprise
+      qui m'a accueilli, et le projet auquel j'ai contribué.
+    </p>
+
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:22px; color:var(--amber); margin-bottom:10px;">L'entreprise</h3>
+        <p style="color:var(--text-dim); margin-bottom:12px;">
+          <strong style="color:var(--text)">Libtia</strong> est un studio de production audiovisuelle basé à
+          Toulon. L'entreprise conçoit des vidéos publicitaires et des contenus visuels premium pour les campings,
+          les établissements touristiques et les entreprises, avec une promesse forte : à partir d'une seule
+          journée de tournage, livrer plusieurs mois de contenus prêts à diffuser sur le site et les réseaux
+          sociaux du client.
+        </p>
+        <p style="color:var(--text-dim); margin-bottom:12px;">
+          C'est un studio à direction artistique exigeante mais à exécution rapide, ce qui donne une bonne idée
+          du secteur dans lequel s'inscrit le projet sur lequel j'ai travaillé : celui des métiers de
+          l'audiovisuel, où la mise en relation entre professionnels et clients repose encore beaucoup sur le
+          bouche-à-oreille et le réseau personnel plutôt que sur des outils numériques dédiés.
+        </p>
+        <p style="color:var(--text-dim);">
+          Basée à Toulon, l'entreprise travaille principalement avec des acteurs du tourisme sur le littoral
+          varois campings, hébergements de plein air, structures touristiques un secteur où la vidéo est
+          devenue un levier commercial central pour la réservation en ligne. C'est dans ce contexte que Libtia
+          a identifié un besoin plus large : celui de fluidifier la mise en relation entre professionnels de
+          l'audiovisuel eux-mêmes, d'où la naissance du projet Steen-art.
+        </p>
+      </div>
+      <div>
+        <h3 style="font-size:22px; color:var(--amber); margin-bottom:10px;">Le projet : Steen-art</h3>
+        <p style="color:var(--text-dim); margin-bottom:12px;">
+          Steen-art est une application web et mobile qui met en relation des <strong style="color:var(--text)">
+          artistes et techniciens de l'audiovisuel</strong> avec des particuliers et des structures en recherche
+          de profils précis. Son principe différenciant : un système de mise en avant basé sur les
+          <strong style="color:var(--text)">compétences plutôt que sur le réseau</strong>, pour donner une
+          chance équivalente à des professionnels isolés géographiquement, notamment en zone rurale.
+        </p>
+        <p style="color:var(--text-dim);">
+          L'application couvre l'ensemble des métiers de la chaîne de production : réalisation, image, son,
+          post-production, décor, maquillage, production et casting.
+        </p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat"><div class="num">180K</div><div class="lbl">professionnels de l'audiovisuel en France, marché visé</div></div>
+      <div class="stat"><div class="num">15K+</div><div class="lbl">membres anticipés sur la première année</div></div>
+      <div class="stat"><div class="num">5%</div><div class="lbl">taux de pénétration jugé réaliste</div></div>
+      <div class="stat"><div class="num">216K€</div><div class="lbl">chiffre d'affaires annuel potentiel estimé</div></div>
+    </div>
+
+    <div style="margin-top:44px;">
+      <h3 style="font-size:20px; margin-bottom:14px; color:var(--text);">Profils ciblés par l'application</h3>
+      <div class="tag-list">
+        <span class="tag">Étudiants en écoles audiovisuelles (cœur de cible)</span>
+        <span class="tag">Professionnels établis (techniciens, indépendants)</span>
+        <span class="tag">Structures (studios, festivals, associations)</span>
+        <span class="tag">Professionnels en zones rurales isolées</span>
+      </div>
+      <p style="color:var(--text-dim); margin-top:16px; font-size:15px;">
+        Le choix de prioriser les <strong style="color:var(--text)">zones rurales</strong> n'est pas anodin :
+        c'est précisément là que le système méritocratique de Steen-art prend tout son sens, en donnant de la
+        visibilité à des professionnels que les algorithmes classiques, basés sur le réseau et la proximité
+        géographique des grandes villes, laissent souvent invisibles.
+      </p>
+    </div>
+
+    <h3 class="subhead">Environnement &amp; conditions de travail</h3>
+    <p style="color:var(--text-dim); font-size:15px; max-width:70ch;">
+      L'ensemble du stage s'est déroulé en <strong style="color:var(--text)">télétravail complet</strong>,
+      sans jour de présence dans les locaux de Toulon. Les échanges avec mon maître de stage se sont faits par
+      visioconférence lors de rendez-vous programmés à l'avance, complétés ponctuellement par des messages
+      écrits pour des points rapides. Cette organisation, si elle offre une grande flexibilité, demande aussi
+      une capacité à s'auto-organiser plus importante qu'en présentiel : personne pour répondre à une question
+      technique « en passant » entre deux bureaux.
+    </p>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ LE PROJET STEEN-ART EN DÉTAIL ============ -->
+<section id="projet">
+  <div class="wrap">
+    <div class="eyebrow">Zoom produit</div>
+    <h2 class="section-title">Le projet Steen-art en détail</h2>
+    <p class="section-lead">
+      Au-delà des chiffres de marché, Steen-art se distingue par un ensemble de fonctionnalités pensées pour
+      installer une vraie dynamique de communauté entre professionnels, et pas seulement un annuaire figé.
+    </p>
+
+    <div class="spec-card">
+      <div class="spec-head"><h3>Messagerie intégrée</h3><span class="spec-tag">Communication</span></div>
+      <p>
+        Un chat en temps réel avec pièces jointes et notifications push permet aux utilisateurs d'échanger
+        directement dans l'application, sans devoir passer par un email ou un réseau social tiers. La version
+        gratuite (freemium) limite volontairement les échanges à trois conversations par mois, une manière
+        de encourager le passage à une offre payante sans fermer complètement l'accès aux nouveaux utilisateurs.
+      </p>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-head"><h3>Groupes collaboratifs</h3><span class="spec-tag">Production</span></div>
+      <p>
+        Les utilisateurs peuvent créer des groupes de projet avec des rôles définis, un budget et des dates,
+        accompagnés d'un chat de groupe, d'un partage de fichiers et d'un système de candidatures. L'objectif :
+        permettre à un réalisateur, par exemple, de monter une équipe complète pour un tournage directement
+        depuis l'application, du casting au montage.
+      </p>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-head"><h3>Profils équipes &amp; structures</h3><span class="spec-tag">Organisation</span></div>
+      <p>
+        En plus des profils individuels (sur lesquels j'ai travaillé), l'application prévoit des profils
+        collectifs : écoles, studios, associations, ou groupements d'étudiants par promotion. Cela permet à
+        une classe entière d'audiovisuel de se présenter comme un vivier de talents identifiable.
+      </p>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-head"><h3>Actualités sectorielles</h3><span class="spec-tag">Veille intégrée</span></div>
+      <p>
+        Un fil d'actualités filtré par métier remonte les événements locaux, formations, tutoriels et
+        interviews de professionnels, une manière d'inscrire l'application dans une logique de veille
+        continue plutôt que de simple mise en relation ponctuelle.
+      </p>
+    </div>
+
+    <p style="color:var(--text-dim); font-size:14.5px; margin-top:8px;">
+      Sur ces quatre briques fonctionnelles, mon travail durant le stage s'est concentré sur les fondations :
+      le profil individuel et la carte de géolocalisation, deux prérequis indispensables avant de pouvoir
+      brancher la messagerie et les groupes collaboratifs dans une future itération.
+    </p>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ MISSION / RÔLE ============ -->
+<section id="mission">
+  <div class="wrap">
+    <div class="eyebrow">Ce que j'ai fait</div>
+    <h2 class="section-title">Mon rôle &amp; les compétences mobilisées</h2>
+    <p class="section-lead">
+      Ma mission principale : concevoir et développer les écrans permettant de faire avancer le projet
+      Steen-art, sur la partie mobile en Flutter, en autonomie quasi totale.
+    </p>
+
+    <ul class="role-list">
+      <li>
+        <div class="k">Rôle</div>
+        <div class="v">
+          <strong>Développeur mobile Flutter</strong>, en charge de la conception d'écrans pour l'application
+          Steen-art : page de profil complète (photo, bannière, description, localisation, métier, projets,
+          liens...) et écran de carte interactive affichant les utilisateurs et lieux d'intérêt.
+        </div>
+      </li>
+      <li>
+        <div class="k">Rattachement</div>
+        <div class="v">
+          Suivi par le maître de stage via des rendez-vous réguliers en visioconférence. Comme précisé en
+          introduction, l'accompagnement technique n'était pas possible de son côté : les échanges techniques
+          se sont donc faits en autonomie, complétés par de la recherche personnelle.
+        </div>
+      </li>
+      <li>
+        <div class="k">Collaboration</div>
+        <div class="v">
+          En cours de stage, un second stagiaire a rejoint le projet. Il a fallu se répartir le travail sur la
+          base de code commune, se tenir mutuellement informés des changements et éviter les conflits sur les
+          mêmes fichiers.
+        </div>
+      </li>
+      <li>
+        <div class="k">Stack technique</div>
+        <div class="v">
+          <strong>Flutter</strong> (frontend cross-plateforme), <strong>Firebase</strong> (backend as a service)
+          et <strong>Cloud Firestore</strong> (base NoSQL) pour le stockage des profils, projets et liens.
+          Le stockage d'images est géré via Firebase Storage, et la géolocalisation via l'API de géocodage
+          d'OpenStreetMap (Nominatim). Mapbox et Stripe faisaient partie du cahier des charges initial mais
+          n'ont pas été encore mis en œuvre pendant la durée de mon stage.
+        </div>
+      </li>
+      <li>
+        <div class="k">Méthodes</div>
+        <div class="v">
+          Travail sur une base de code existante à comprendre avant modification, gestion des accès (vérifier
+          si le profil affiché correspond à l'utilisateur connecté avant d'autoriser l'édition), respect du
+          RGPD sur les données de localisation (consentement explicite et prudence sur les données sensibles),
+          documentation du code livrée avec dépôt GitHub en fin de mission.
+        </div>
+      </li>
+      <li>
+        <div class="k">Périmètre</div>
+        <div class="v">
+          Deux écrans complets livrés sur les cinq semaines : l'écran de profil (édition, projets, liens...) et
+          l'écran de carte (géolocalisation, ajout de lieux, accès aux profils depuis un marqueur). Le détail
+          technique de chacun est développé dans la partie « Compétences techniques » ci-dessous.
+        </div>
+      </li>
+    </ul>
+
+    <blockquote>Comprendre le code avant de le changer m'a pris plus de temps mais m'en a fait gagner ensuite.</blockquote>
+
+    <div class="two-col" style="margin-top:10px;">
+      <div>
+        <h3 style="font-size:18px; margin-bottom:10px; color:var(--text);">Curiosité &amp; autonomie</h3>
+        <p style="color:var(--text-dim); font-size:15px;">
+          Sans développeur référent disponible, j'ai dû prendre l'initiative de me former seul sur Firestore
+          et la Google Cloud Console dès mon troisième rendez-vous. J'ai aussi testé plusieurs bibliothèques
+          de cartographie Flutter en autonomie pour tenter de résoudre un bug de mémoire lié au zoom
+          (voir la partie « Difficultés »).
+        </p>
+      </div>
+      <div>
+        <h3 style="font-size:18px; margin-bottom:10px; color:var(--text);">Adaptation multi-support</h3>
+        <p style="color:var(--text-dim); font-size:15px;">
+          J'ai veillé à tester l'application aussi bien sur téléphone que sur navigateur, en adaptant les
+          interactions propres au mobile (appui long, glissement tactile) et en travaillant le responsive
+          (grille de projets qui passe d'une colonne sur mobile à trois colonnes sur grand écran) ainsi que
+          l'accessibilité selon les critères WCAG.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ COMPÉTENCES TECHNIQUES ============ -->
+<section id="competences">
+  <div class="wrap">
+    <div class="eyebrow">Sous le capot</div>
+    <h2 class="section-title">Compétences techniques mobilisées</h2>
+    <p class="section-lead">
+      Plutôt que de me contenter d'un mot-clé « Flutter, Firebase », voici concrètement ce que ces
+      technologies m'ont demandé de comprendre et de résoudre pendant le stage.
+    </p>
+
+    <div class="spec-card">
+      <div class="spec-head"><h3>Traduire une maquette en écran réel</h3><span class="spec-tag">Intégration UI</span></div>
+      <p>
+        Avant chaque nouvel écran, mon maître de stage me présentait une maquette (image statique) montrant
+        la disposition attendue : position de la photo de profil, hiérarchie des textes, emplacement des
+        boutons d'action. Mon travail consistait à la traduire en une interface Flutter réellement fonctionnelle
+        ce qui est loin d'être une simple copie visuelle.
+      </p>
+      <p>
+        Une maquette fige une seule situation (un nom court, une description qui tient sur une ligne, une
+        photo déjà présente). En le codant en dur, j'ai dû anticiper tous les cas que la maquette ne montre
+        pas : un nom trop long qui doit passer à la ligne sans casser la mise en page, une description vide
+        avant que l'utilisateur ne la remplisse, une photo absente à remplacer par une icône par défaut, ou
+        encore un écran plus large où la disposition mobile ne suffit plus. Faire correspondre exactement les
+        espacements, les tailles de police et les couleurs de la maquette tout en gardant l'interface robuste
+        à ces cas réels a été un exercice récurrent tout au long du stage.
+      </p>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-head"><h3>Flutter &amp; gestion d'état local</h3><span class="spec-tag">Frontend</span></div>
+      <p>
+        L'écran de profil repose sur un état local (le contenu affiché: nom, description, couleurs, liens,
+        projets) qui doit rester synchronisé avec ce qui est stocké à distance. J'ai dû apprendre à distinguer
+        clairement <strong>ce qui vit uniquement dans l'interface</strong> (par exemple l'image tout juste
+        choisie, affichée immédiatement même avant la fin de l'upload) de <strong>ce qui doit être confirmé
+        par la base de données</strong> avant d'être considéré comme définitif.
+      </p>
+      <p>
+        J'ai aussi travaillé la construction d'interfaces modulaires : la fenêtre de choix de couleur, par
+        exemple, est un composant réutilisé aussi bien pour la couleur de fond du profil que pour celle de la
+        grille de projets, avec une option supplémentaire (import d'image) qui s'affiche uniquement dans le
+        second cas. Concevoir un composant qui s'adapte à deux contextes différents sans dupliquer le code m'a
+        obligé à réfléchir en amont à ce qui doit être configurable et ce qui doit rester fixe.
+      </p>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-head"><h3>Firebase &amp; Cloud Firestore</h3><span class="spec-tag">Backend</span></div>
+      <p>
+        Firestore organise les données en collections et documents plutôt qu'en tables reliées par des clés
+        étrangères comme en SQL classique. Il m'a fallu comprendre la logique du projet : une collection
+        « professionnels », dans laquelle chaque profil possède sa propre sous-collection « projects ». Cette
+        organisation en arborescence change la façon de penser les requêtes : on descend dans la hiérarchie
+        plutôt que de faire des jointures.
+      </p>
+      <p>
+        Le projet utilise également une base Firestore nommée spécifiquement (plutôt que la base par défaut),
+        ce qui m'a demandé de comprendre comment cibler la bonne instance de base de données dans le code,
+        un détail de configuration facile à manquer mais bloquant si on ne le repère pas.
+      </p>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-head"><h3>Géolocalisation &amp; API externe</h3><span class="spec-tag">Intégration</span></div>
+      <p>
+        La carte affiche les professionnels à partir d'une adresse textuelle qu'il faut convertir en
+        coordonnées GPS. J'ai intégré l'API de géocodage <strong>Nominatim d'OpenStreetMap</strong> pour cette
+        conversion, en veillant à respecter ses règles d'usage (identification de l'application dans les
+        requêtes). Pour éviter de solliciter l'API à chaque ouverture de la carte, les coordonnées obtenues
+        sont enregistrées une seule fois dans Firestore et réutilisées ensuite, un choix de performance simple
+        mais qui change concrètement le temps de chargement ressenti par l'utilisateur.
+      </p>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-head"><h3>Sécurité &amp; contrôle d'accès</h3><span class="spec-tag">Fiabilité</span></div>
+      <p>
+        Chaque écran de profil vérifie si la personne qui le consulte en est la propriétaire avant d'afficher
+        les options de modification (photo, description, couleurs, liens). Cette vérification, simple en
+        apparence, est un réflexe de sécurité que j'ai dû systématiser sur chaque action sensible plutôt que de
+        la considérer acquise une fois pour toutes.
+      </p>
+      <p>
+        J'ai également mis en place une validation des URL saisies par les utilisateurs (ajout automatique du
+        préfixe <code>https://</code> si absent, rejet des liens mal formés) et une extraction fiable de
+        vignette pour les liens YouTube, en gérant les deux formats d'URL possibles (<code>youtu.be/...</code>
+        et <code>youtube.com/watch?v=...</code>).
+      </p>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-head"><h3>Responsive &amp; accessibilité</h3><span class="spec-tag">Expérience utilisateur</span></div>
+      <p>
+        La grille de projets s'adapte au support : une colonne sur mobile, trois colonnes à partir d'un
+        certain seuil de largeur d'écran, pour rester lisible aussi bien sur téléphone que sur navigateur.
+        J'ai gardé en tête les critères <strong>WCAG</strong> (contraste suffisant entre le texte et les
+        fonds personnalisables choisis par l'utilisateur, zones cliquables suffisamment grandes) pour que la
+        personnalisation offerte par l'application ne se fasse pas au détriment de la lisibilité.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ MÉTHODOLOGIE ============ -->
+<section id="methodologie">
+  <div class="wrap">
+    <div class="eyebrow">Comment j'ai travaillé</div>
+    <h2 class="section-title">Méthodologie &amp; organisation</h2>
+    <p class="section-lead">
+      Un stage de cinq semaines en télétravail complet impose un rythme particulier : peu de rendez-vous,
+      donc chacun doit être préparé, et de longues plages de travail autonome entre deux points.
+    </p>
+
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:18px; margin-bottom:10px; color:var(--text);">Rythme &amp; communication</h3>
+        <p style="color:var(--text-dim); font-size:15px;">
+          Les rendez-vous avec mon maître de stage rythmaient le projet : chacun se terminait par un objectif
+          clair pour la période suivante, ce qui m'a appris à découper une tâche large (« la page profil »)
+          en sous-objectifs atteignables avant le prochain point. Entre deux rendez-vous, l'essentiel de mes
+          questions techniques trouvait réponse dans la documentation officielle de Flutter et Firebase, ou
+          par la lecture du code déjà écrit sur le projet.
+        </p>
+      </div>
+      <div>
+        <h3 style="font-size:18px; margin-bottom:10px; color:var(--text);">Outils utilisés</h3>
+        <p style="color:var(--text-dim); font-size:15px;">
+          Développement sous VS Code avec le SDK Flutter, gestion de version avec Git et dépôt centralisé sur
+          GitHub (notamment pour la collaboration avec le second stagiaire et la livraison finale), et console
+          Firebase pour inspecter directement les données en base pendant le débogage plutôt que de deviner
+          leur contenu depuis le code seul.
+        </p>
+      </div>
+    </div>
+
+    <p style="color:var(--text-dim); font-size:15px; margin-top:24px; max-width:70ch;">
+      Cette organisation m'a poussé à documenter systématiquement mes choix au fur et à mesure, en
+      commentaires dans le code et dans le dépôt GitHub, plutôt qu'en fin de mission, pour que mon maître de
+      stage, non technique, puisse malgré tout suivre l'avancement, et pour que le second stagiaire arrivé en
+      cours de route retrouve facilement le fil de ce qui avait déjà été fait.
+    </p>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ JOURNAL DE BORD (articles / billets) ============ -->
+<section id="journal">
+  <div class="wrap">
+    <div class="eyebrow">Billets &amp; prises de position</div>
+    <h2 class="section-title">Ce que ce stage m'a appris</h2>
+    <p class="section-lead">
+      Plutôt qu'un compte-rendu de chaque rendez-vous, voici les sujets qui m'ont le plus marqué durant ces
+      cinq semaines, présentés comme de vrais billets, avec mon avis..
+    </p>
+
+    <div class="timeline">
+      <div class="entry">
+        <div class="scene"><span class="n">01</span>Semaine 1</div>
+        <div class="node"></div>
+        <div class="content">
+          <div class="meta">Reprise de code</div>
+          <h3>Reprendre un projet qu'on n'a pas conçu, c'est plus formateur qu'on ne le croit</h3>
+          <p>
+            Mon premier réflexe aurait été de commencer à coder tout de suite. À la place, j'ai passé une
+            bonne partie de la première semaine à lire le code existant de Steen-art sans rien modifier :
+            comprendre pourquoi telle classe était découpée ainsi, pourquoi tel choix de structure avait été
+            fait avant mon arrivée. Sur le moment, ça m'a semblé lent. Avec le recul, c'est ce qui m'a évité
+            de casser des choses en croyant « améliorer » un code que je ne comprenais pas encore. Je pense
+            sincèrement que savoir lire du code avant de l'écrire est une compétence sous-estimée en formation,
+            où l'on part presque toujours d'une page blanche.
+          </p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="scene"><span class="n">02</span>Semaine 1-2</div>
+        <div class="node"></div>
+        <div class="content">
+          <div class="meta">Firestore &amp; NoSQL</div>
+          <h3>Ce que Firestore m'a vraiment appris sur la modélisation de données</h3>
+          <p>
+            En cours, on m'a surtout enseigné le SQL relationnel : tables, clés étrangères, jointures.
+            Firestore fonctionne autrement, en collections et sous-collections imbriquées, et j'avoue avoir
+            été déstabilisé au départ. Mon avis avec le recul : ce n'est pas « moins rigoureux » que le
+            relationnel, c'est une autre façon de penser la donnée, pensée pour la vitesse de lecture plutôt
+            que pour l'intégrité stricte des relations. Comprendre <em>pourquoi</em> un outil est conçu ainsi,
+            plutôt que de le comparer systématiquement à ce qu'on connaît déjà, m'a fait gagner un temps
+            précieux sur ce projet et je pense que c'est un réflexe à garder pour n'importe quelle nouvelle
+            techno rencontrée à l'avenir.
+          </p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="scene"><span class="n">03</span>Semaine 2</div>
+        <div class="node"></div>
+        <div class="content">
+          <div class="meta">Maquettes &amp; interface</div>
+          <h3>Une maquette ne montre jamais le vrai problème</h3>
+          <p>
+            Traduire les maquettes de mon tuteur en écrans Flutter réels m'a appris quelque chose que je
+            n'aurais pas anticipé : une maquette montre toujours le cas idéal, un nom qui tient sur une ligne,
+            une photo déjà présente, une description remplie. La vraie difficulté n'est pas de reproduire ce
+            que montre l'image, mais d'imaginer tout ce qu'elle ne montre pas : le nom trop long, le champ
+            vide, l'écran trop étroit. Mon avis : un bon développeur d'interface passe autant de temps à
+            imaginer ce que la maquette ne dit pas qu'à reproduire ce qu'elle montre.
+          </p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="scene"><span class="n">04</span>Semaine 2-3</div>
+        <div class="node"></div>
+        <div class="content">
+          <div class="meta">Débogage</div>
+          <h3>Un bug invisible coûte souvent plus cher qu'un bug qui plante</h3>
+          <p>
+            Le bug le plus long à identifier durant ce stage n'a jamais fait planter l'application : des
+            projets mal rattachés à leur utilisateur, et des sauvegardes silencieusement refusées par manque
+            de droits. Rien ne s'affichait à l'écran, tout semblait fonctionner, sauf que rien n'était
+            réellement enregistré. Ça m'a convaincu qu'un bug bruyant (qui plante, qui affiche une erreur) est
+            presque un cadeau comparé à un bug silencieux : il faut apprendre à se méfier autant, sinon plus,
+            de ce qui a l'air de marcher que de ce qui plante franchement.
+          </p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="scene"><span class="n">05</span>Semaine 3</div>
+        <div class="node"></div>
+        <div class="content">
+          <div class="meta">Intégration API</div>
+          <h3>Géolocaliser sans abuser d'une API gratuite</h3>
+          <p>
+            Pour la carte, j'aurais pu appeler l'API de géocodage à chaque affichage de chaque profil. Ça
+            aurait fonctionné, mais ça aurait aussi multiplié inutilement les appels à un service externe
+            gratuit et donc limité. Choisir de stocker le résultat une seule fois en base plutôt que de le
+            recalculer sans cesse m'a semblé une évidence technique, c'est surtout devenu, pour moi, une
+            leçon plus large : la meilleure optimisation n'est pas toujours la plus complexe, c'est souvent
+            simplement se demander si une opération a vraiment besoin d'être refaite.
+          </p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="scene"><span class="n">06</span>Semaine 3-4</div>
+        <div class="node"></div>
+        <div class="content">
+          <div class="meta">Travail d'équipe</div>
+          <h3>Collaborer à deux sans process formel : ce qui marche, ce qui ne marche pas</h3>
+          <p>
+            L'arrivée d'un second stagiaire en cours de route s'est faite sans outil de gestion de projet
+            partagé, juste avec Git et des messages ponctuels. Ce qui a bien fonctionné : se répartir les
+            écrans par périmètre clair pour ne jamais travailler sur les mêmes fichiers en même temps. Ce qui
+            a moins bien fonctionné : l'absence d'un point de synchronisation régulier, qui aurait évité
+            certains doublons de recherche sur les mêmes problèmes. Mon avis : même un stage court gagnerait à
+            se donner un rituel de synchronisation minimal, ne serait-ce que dix minutes, plutôt que de tout
+            miser sur la communication informelle.
+          </p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="scene"><span class="n">07</span>Semaine 4</div>
+        <div class="node"></div>
+        <div class="content">
+          <div class="meta">Limites techniques</div>
+          <h3>Savoir dire stop : pourquoi je n'ai pas résolu le bug mémoire de la carte</h3>
+          <p>
+            J'ai testé plusieurs bibliothèques de cartographie Flutter pour corriger une fuite mémoire liée au
+            zoom, sans y arriver dans le temps imparti. J'aurais pu continuer à chercher jusqu'à la dernière
+            heure du stage. Je ne l'ai pas fait : j'ai préféré documenter précisément le problème et les pistes
+            déjà écartées, pour que la suite ne reparte pas de zéro. Mon avis, avec le recul : savoir arrêter
+            une recherche non aboutie pour la transmettre proprement est une compétence à part entière, aussi
+            importante que de savoir résoudre un bug et sans doute plus rare.
+          </p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="scene"><span class="n">08</span>Semaine 5</div>
+        <div class="node"></div>
+        <div class="content">
+          <div class="meta">Documentation</div>
+          <h3>Documenter pour quelqu'un qui ne lira jamais le code</h3>
+          <p>
+            Mon maître de stage n'étant pas développeur, il ne pouvait pas relire mon code pour suivre
+            l'avancement. J'ai dû apprendre à documenter à deux niveaux : des commentaires techniques pour un
+            futur développeur, et des explications en langage clair pour lui. Ça m'a obligé à vraiment
+            comprendre ce que je faisais, on ne peut pas vulgariser correctement ce qu'on ne maîtrise qu'à
+            moitié. Je pense que cet exercice m'a plus appris sur mon propre code que n'importe quelle relecture
+            technique n'aurait pu le faire.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ DIFFICULTÉS & SOLUTIONS ============ -->
+<section id="difficultes">
+  <div class="wrap">
+    <div class="eyebrow">Ce qui ne s'est pas passé comme prévu</div>
+    <h2 class="section-title">Difficultés rencontrées &amp; solutions</h2>
+    <p class="section-lead">
+      Un stage n'est intéressant que si l'on documente aussi ce qui a résisté. Voici deux cas concrets,
+      un résolu et un non résolu, qui illustrent bien la réalité du développement en autonomie.
+    </p>
+
+    <div class="issue-card">
+      <div class="row">
+        <span class="badge problem">Problème</span>
+        <span class="badge solution">Résolu</span>
+      </div>
+      <h3>L'upload d'image s'annulait silencieusement</h3>
+      <p>
+        Lors du choix d'une image de fond depuis une fenêtre modale, l'upload vers Firebase Storage était
+        parfois interrompu sans message d'erreur. En creusant, j'ai compris que fermer la modale déclenchait
+        la destruction du widget porteur de l'appel réseau <code>await</code>, ce qui annulait l'opération
+        en cours avant qu'elle ne se termine.
+      </p>
+      <p>
+        <strong style="color:var(--text)">Solution :</strong> fermer la fenêtre modale <em>avant</em> de
+        lancer l'upload plutôt qu'après, pour que l'opération asynchrone ne dépende plus du cycle de vie
+        du widget qui l'a déclenchée. Un bug discret, mais révélateur de l'importance de bien gérer les
+        <code>Future</code> et le cycle de vie des widgets Flutter.
+      </p>
+    </div>
+
+    <div class="issue-card">
+      <div class="row">
+        <span class="badge problem">Problème</span>
+        <span class="badge" style="background:rgba(201,138,138,0.16); color:#c98a8a;">Non résolu</span>
+      </div>
+      <h3>Fuite mémoire sur la carte interactive</h3>
+      <p>
+        Des zooms rapides et répétés sur l'écran de carte provoquaient une surconsommation de mémoire pouvant
+        aller jusqu'au plantage de l'application. J'ai testé plusieurs bibliothèques de cartographie Flutter
+        en remplacement de celle en place, sans parvenir à éliminer complètement le problème avant la fin des
+        cinq semaines.
+      </p>
+      <p>
+        <strong style="color:var(--text)">Ce que j'en retiens :</strong> savoir reconnaître les limites d'un
+        stage aussi court est aussi une compétence. J'ai documenté précisément le problème et les pistes déjà
+        explorées dans le dépôt GitHub, pour que la suite du développement ne reparte pas de zéro.
+      </p>
+    </div>
+
+    <div class="issue-card">
+      <div class="row">
+        <span class="badge problem">Problème</span>
+        <span class="badge solution">Résolu</span>
+      </div>
+      <h3>Deux formats d'URL YouTube à gérer</h3>
+      <p>
+        Pour afficher une vignette de prévisualisation pour les projets liés à une vidéo YouTube, il fallait
+        extraire l'identifiant de la vidéo depuis son URL. Sauf que YouTube génère deux formats d'URL bien
+        différents selon la façon dont le lien est partagé (<code>youtu.be/ID</code> ou
+        <code>youtube.com/watch?v=ID</code>), et une extraction pensée pour un seul format échouait
+        silencieusement sur l'autre.
+      </p>
+      <p>
+        <strong style="color:var(--text)">Solution :</strong> détecter le nom de domaine de l'URL pour choisir
+        la bonne méthode d'extraction avant de générer la vignette, avec un message d'erreur explicite si le
+        lien saisi n'est ni l'un ni l'autre format plutôt que de laisser un projet sans image.
+      </p>
+    </div>
+
+    <div class="issue-card">
+      <div class="row">
+        <span class="badge problem">Problème</span>
+        <span class="badge solution">Résolu</span>
+      </div>
+      <h3>Champs manquants sur d'anciens documents Firestore</h3>
+      <p>
+        Certains profils créés avant l'ajout d'un nouveau champ (par exemple la couleur de fond de la grille
+        de projets) ne le possédaient tout simplement pas en base, ce qui provoquait une erreur au chargement
+        au lieu d'un simple champ vide.
+      </p>
+      <p>
+        <strong style="color:var(--text)">Solution :</strong> systématiser une valeur par défaut à la lecture
+        de chaque champ (une couleur, une chaîne vide ou une liste vide selon le type attendu), pour que
+        l'application reste utilisable même sur des données créées avant l'ajout d'une fonctionnalité,
+        un réflexe de rétrocompatibilité que je n'avais jamais eu à appliquer avant ce stage.
+      </p>
+    </div>
+
+    <div class="issue-card">
+      <div class="row">
+        <span class="badge solution">Vigilance</span>
+      </div>
+      <h3>Sécurité, accès et RGPD</h3>
+      <p>
+        Au-delà des bugs, une partie du travail a consisté à anticiper les mauvais usages : vérifier
+        systématiquement que le profil affiché correspond bien à l'utilisateur connecté avant d'autoriser une
+        modification, valider et corriger automatiquement les URL saisies par les utilisateurs, et intégrer
+        dès la conception les exigences RGPD sur les données de géolocalisation (consentement explicite,
+        chiffrement des données sensibles).
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ VEILLE & ACTUALITÉ ============ -->
+<section id="veille">
+  <div class="wrap">
+    <div class="eyebrow">Billet d'actualité</div>
+    <h2 class="section-title">Veille &amp; actualité du secteur</h2>
+    <p class="section-lead">
+      Travailler sur Steen-art m'a poussé à suivre de plus près deux sujets qui dépassent le seul projet :
+      l'essor des plateformes de mise en relation par compétences, et les enjeux techniques propres au
+      développement mobile multiplateforme.
+    </p>
+    <p style="color:var(--text-dim); font-size:15px; max-width:70ch; margin-bottom:14px;">
+      Le secteur audiovisuel n'est pas un cas isolé : de nombreux métiers créatifs et techniques voient
+      apparaître des plateformes cherchant à remplacer le réseau personnel par un classement basé sur les
+      compétences réelles et les retours d'expérience. Steen-art s'inscrit dans cette tendance plus large,
+      avec une spécificité forte sur la couverture des zones rurales, souvent délaissées par les plateformes
+      généralistes centrées sur les grandes métropoles.
+    </p>
+    <p style="color:var(--text-dim); font-size:15px; max-width:70ch;">
+      Côté technique, ce stage m'a aussi rendu plus attentif aux choix d'architecture mobile : l'intérêt de
+      Flutter pour livrer une seule base de code sur web et mobile, mais aussi ses limites concrètes que j'ai
+      pu observer moi-même, comme la gestion mémoire plus délicate à maîtriser sur des composants graphiques
+      lourds tels qu'une carte interactive.
+    </p>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ COMPÉTENCES TRANSVERSALES ============ -->
+<section id="transverses">
+  <div class="wrap">
+    <div class="eyebrow">Au-delà du code</div>
+    <h2 class="section-title">Compétences transversales développées</h2>
+    <p class="section-lead">
+      Un stage court et peu encadré développe autant de compétences comportementales que techniques.
+      En voici quatre que je retiens particulièrement.
+    </p>
+
+    <div class="two-col">
+      <div class="spec-card" style="margin-bottom:0;">
+        <div class="spec-head"><h3>Autonomie</h3><span class="spec-tag">Organisation</span></div>
+        <p>
+          Sans développeur référent disponible, j'ai dû apprendre à trouver moi-même les réponses à mes
+          questions techniques : documentation officielle, code déjà présent sur le projet, essais/erreurs
+          contrôlés plutôt que blocage en attendant un retour.
+        </p>
+      </div>
+      <div class="spec-card" style="margin-bottom:0;">
+        <div class="spec-head"><h3>Communication</h3><span class="spec-tag">Relationnel</span></div>
+        <p>
+          Expliquer un choix technique ou un blocage à un maître de stage non-développeur m'a obligé à
+          vulgariser sans perdre en précision, un exercice différent de celui, plus habituel en cours, de
+          communiquer entre pairs techniques.
+        </p>
+      </div>
+      <div class="spec-card" style="margin-bottom:0;">
+        <div class="spec-head"><h3>Rigueur</h3><span class="spec-tag">Qualité</span></div>
+        <p>
+          Documenter au fil de l'eau, nommer clairement mes commits, structurer le dépôt GitHub final : autant
+          de réflexes pris parce que je savais que personne d'autre ne relirait mon code en détail avant la
+          fin du stage.
+        </p>
+      </div>
+      <div class="spec-card" style="margin-bottom:0;">
+        <div class="spec-head"><h3>Travail en binôme</h3><span class="spec-tag">Coopération</span></div>
+        <p>
+          L'arrivée d'un second stagiaire m'a appris à répartir un périmètre de travail sans cahier des
+          charges détaillé pour le faire, en communiquant régulièrement pour éviter les doublons plutôt qu'en
+          s'appuyant sur un outil de gestion de projet formel.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ BILAN PERSONNEL ============ -->
+<section id="bilan">
+  <div class="wrap">
+    <div class="eyebrow">Fin de stage</div>
+    <h2 class="section-title">Bilan personnel</h2>
+    <p class="section-lead">
+      Cinq semaines, entièrement à distance, sur un projet réel, un format court qui a autant révélé
+      de contraintes que d'apprentissages.
+    </p>
+
+    <div class="bilan-grid">
+      <div class="bilan-cell">
+        <h3>Mon ressenti</h3>
+        <p>
+          Comme évoqué dès l'introduction, l'absence d'accompagnement technique a été la contrainte centrale
+          de ce stage. Mon maître de stage me l'a d'ailleurs confirmé lui-même lors de notre dernier échange :
+          il ne disposait pas des compétences requises pour m'accompagner sur ce plan, le développeur de
+          l'équipe n'étant pas disponible durant cette période.
+        </p>
+        <p>
+          Je n'ai donc pas pu observer ni comprendre le fonctionnement interne d'une entreprise comme je
+          l'espérais au départ. En revanche, ce stage m'a mis face à une situation professionnelle bien réelle :
+          celle de devoir avancer avec les moyens du bord.
+        </p>
+      </div>
+      <div class="bilan-cell">
+        <h3>Ma progression</h3>
+        <p>
+          Ce stage m'a surtout appris à <strong style="color:var(--text)">travailler en autonomie</strong> sur
+          des tâches définies : faire mes propres recherches quand aucune aide technique n'était disponible,
+          documenter rigoureusement mon travail pour qu'il reste compréhensible sans moi, et livrer malgré des
+          conditions loin d'être idéales. Ce sont des réflexes que je n'aurais pas développés aussi vite dans
+          un encadrement plus confortable.
+        </p>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;">
+      <h3 style="font-size:22px; margin-bottom:6px; color:var(--text);">Une difficulté, deux lectures</h3>
+      <p style="color:var(--text-dim); font-size:15px; max-width:70ch; margin-bottom:6px;">
+        L'absence d'accompagnement technique est la difficulté centrale de ce stage. Elle a eu un coût réel,
+        mais elle a aussi mis en lumière des forces et des points à travailler.
+      </p>
+      <div class="forces-faiblesses">
+        <div class="ff-col force">
+          <h4>Forces révélées</h4>
+          <ul>
+            <li>Capacité à me former seul sur un outil inconnu (Firestore) en quelques jours</li>
+            <li>Rigueur de documentation, utile en l'absence de relecture technique</li>
+            <li>Ténacité face à un bug non résolu, sans abandonner la recherche de solutions</li>
+          </ul>
+        </div>
+        <div class="ff-col faiblesse">
+          <h4>Points à travailler</h4>
+          <ul>
+            <li>Manque de retours techniques réguliers pour valider mes choix d'architecture</li>
+            <li>Tendance à explorer seul plutôt qu'à solliciter une communauté ou un forum en cas de blocage</li>
+            <li>Gestion du temps sur un bug non résolu (map/mémoire), à mieux arbitrer la prochaine fois</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:44px;">
+      <h3 style="font-size:22px; margin-bottom:12px; color:var(--text);">Ce que je ferais différemment</h3>
+      <p style="color:var(--text-dim); font-size:15px; max-width:70ch; margin-bottom:10px;">
+        Avec le recul, j'aurais gagné du temps en posant plus tôt, dès le premier rendez-vous, la question
+        frontale de qui pourrait répondre à mes questions techniques en l'absence du développeur de l'équipe.
+        Je l'ai découvert progressivement au fil des rendez-vous, alors qu'un cadrage clair dès le départ
+        m'aurait permis d'orienter mes recherches plus efficacement, notamment sur le bug de mémoire de la
+        carte.
+      </p>
+      <p style="color:var(--text-dim); font-size:15px; max-width:70ch;">
+        Je retiens aussi que j'aurais pu solliciter davantage les communautés en ligne (forums Flutter,
+        discussions GitHub sur les bibliothèques de cartographie testées) plutôt que de multiplier les essais
+        seul. C'est un réflexe que je compte prendre systématiquement pour mes prochaines expériences.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ IMPACT PROJET PROFESSIONNEL ============ -->
+<section id="impact">
+  <div class="wrap">
+    <div class="eyebrow">Et maintenant</div>
+    <h2 class="section-title">Impact sur mon projet professionnel</h2>
+    <p style="color:var(--text-dim); font-size:17px; max-width:66ch;">
+      Ce stage a confirmé mon intérêt pour le développement mobile, mais surtout clarifié ce que je recherche
+      pour la suite : un environnement où je peux progresser techniquement <strong style="color:var(--text)">
+      au contact d'autres développeurs</strong>, et pas uniquement en autonomie. Je sors de ces cinq semaines
+      avec une base Flutter/Firebase solide et une vraie capacité à me débrouiller seul, mais aussi avec la
+      conviction que la prochaine expérience professionnelle que je vise devra m'offrir un encadrement
+      technique plus présent, pour continuer à apprendre plus vite qu'en autodidacte.
+    </p>
+    <p style="color:var(--text-dim); font-size:17px; max-width:66ch; margin-top:16px;">
+      Concrètement, cela oriente mes recherches de stage et d'alternance à venir vers des structures disposant
+      d'une équipe technique en interne, où je pourrai continuer à développer mon autonomie tout en bénéficiant
+      de retours d'expérience réguliers, un équilibre que ce stage m'a permis de mieux cerner pour moi-même.
+    </p>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ GLOSSAIRE ============ -->
+<section id="glossaire">
+  <div class="wrap glossary">
+    <div class="eyebrow">Annexe</div>
+    <h2 class="section-title">Glossaire technique</h2>
+    <p class="section-lead">
+      Quelques termes utilisés dans ce carnet, expliqués simplement pour un lecteur non technique.
+    </p>
+    <dl>
+      <dt>Flutter</dt>
+      <dd>Un outil qui permet d'écrire une seule fois le code d'une application et de la faire fonctionner
+      aussi bien sur téléphone (iOS, Android) que sur navigateur web.</dd>
+
+      <dt>Firebase / Firestore</dt>
+      <dd>Un service en ligne qui héberge la base de données et le stockage de fichiers d'une application,
+      sans avoir à gérer soi-même un serveur.</dd>
+
+      <dt>API</dt>
+      <dd>Un point d'accès qui permet à une application d'aller chercher une information auprès d'un service
+      extérieur, ici, par exemple, convertir une adresse postale en coordonnées GPS.</dd>
+
+      <dt>Géocodage</dt>
+      <dd>Le fait de transformer une adresse écrite en texte (« 12 rue de la Mer, Toulon ») en coordonnées
+      de latitude et longitude exploitables sur une carte.</dd>
+
+      <dt>Widget</dt>
+      <dd>En Flutter, chaque élément visuel de l'application (un bouton, une image, un texte) est un « widget »
+      que l'on assemble avec d'autres pour construire un écran.</dd>
+
+      <dt>RGPD</dt>
+      <dd>Le Règlement Général sur la Protection des Données, la loi européenne qui encadre la collecte et
+      l'utilisation des données personnelles, en particulier des données sensibles comme la localisation.</dd>
+
+      <dt>WCAG</dt>
+      <dd>Un ensemble de recommandations internationales pour rendre une application ou un site utilisable
+      par le plus grand nombre, y compris les personnes en situation de handicap.</dd>
+    </dl>
+  </div>
+</section>
+
+<div class="sprocket"></div>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Discutons</div>
+      <h2 class="section-title">Contact</h2>
+      <p style="color:var(--text-dim); font-size:16px; max-width:50ch;">
+        Une question sur ce stage, une opportunité à me proposer, ou simplement envie d'échanger sur Flutter
+        et Firebase — n'hésitez pas à me contacter.
+      </p>
+    </div>
+    <div>
+      <ul class="contact-list">
+        <li><span class="k">Email</span><span>lucas.vernageau@ynov.com</span></li>
+        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/lucas-vernageau-699a6a356/" target="_blank" rel="noopener">https://www.linkedin.com/in/lucas-vernageau</a></li>
+        <li><span class="k">GitHub</span><a href="https://github.com/LucasVrng" target="_blank" rel="noopener">https://github.com/LucasVrng</a></li>
+        <li><span class="k">Localisation</span><span>France</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="sprocket" style="margin-bottom:24px;"></div>
+  <p>CARNET DE STAGE — LIBTIA / STEEN-ART — RÉALISÉ DANS LE CADRE DU BACHELOR 2 INFORMATIQUE</p>
+</footer>
+
+</body>
+</html>
